@@ -23,11 +23,11 @@ class SakuTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final bgColor = darkOnLight
         ? SakuColors.card
-        : Colors.white.withOpacity(0.16);
+        : Colors.white.withValues(alpha: 0.16);
     final fgColor = darkOnLight ? SakuColors.ink : Colors.white;
     final avatarBg = darkOnLight
         ? SakuColors.headerDeep
-        : Colors.white.withOpacity(0.92);
+        : Colors.white.withValues(alpha: 0.92);
     final avatarFg = darkOnLight ? Colors.white : SakuColors.headerDeep;
 
     return Padding(
@@ -218,8 +218,8 @@ class SakuBottomNav extends StatelessWidget {
           end: Alignment.bottomCenter,
           stops: const [0.0, 0.28, 1.0],
           colors: [
-            Colors.white.withOpacity(0.0),
-            Colors.white.withOpacity(0.96),
+            Colors.white.withValues(alpha: 0.0),
+            Colors.white.withValues(alpha: 0.96),
             Colors.white,
           ],
         ),

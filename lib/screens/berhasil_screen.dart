@@ -28,7 +28,7 @@ class BerhasilScreen extends StatelessWidget {
                   top: topPad + 12,
                   right: 22,
                   child: Material(
-                    color: Colors.white.withOpacity(0.2),
+                    color: Colors.white.withValues(alpha: 0.2),
                     shape: const CircleBorder(),
                     child: InkWell(
                       customBorder: const CircleBorder(),
@@ -52,7 +52,7 @@ class BerhasilScreen extends StatelessWidget {
                     height: 82,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.28),
+                      color: Colors.white.withValues(alpha: 0.28),
                       shape: BoxShape.circle,
                     ),
                     child: Container(

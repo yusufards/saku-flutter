@@ -82,7 +82,7 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
                               Text(
                                 'DAPAT RP 50.000 PER UNDANGAN',
                                 style: SakuTheme.labelUpper(
-                                  color: Colors.white.withOpacity(0.86),
+                                  color: Colors.white.withValues(alpha: 0.86),
                                   fontSize: 9.5,
                                 ),
                               ),
@@ -96,7 +96,7 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
                             width: 28,
                             height: 28,
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.22),
+                              color: Colors.white.withValues(alpha: 0.22),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
@@ -200,11 +200,11 @@ class _TransaksiScreenState extends State<TransaksiScreen> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                _GroupHeader(label: 'HARI INI, 27 FEB'),
+                const _GroupHeader(label: 'HARI INI, 27 FEB'),
                 const SizedBox(height: 10),
                 for (final tx in todayItems) _TxTile(item: tx),
                 const SizedBox(height: 12),
-                _GroupHeader(label: 'KEMARIN, 26 FEB'),
+                const _GroupHeader(label: 'KEMARIN, 26 FEB'),
                 const SizedBox(height: 10),
                 for (final tx in yesterdayItems) _TxTile(item: tx),
               ],

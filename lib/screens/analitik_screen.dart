@@ -222,7 +222,7 @@ class _PeriodTabDark extends StatelessWidget {
               style: SakuTheme.labelUpper(
                 color: isActive
                     ? SakuColors.ink
-                    : Colors.white.withOpacity(0.75),
+                    : Colors.white.withValues(alpha: 0.75),
                 fontSize: 10,
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
               ),
@@ -281,7 +281,7 @@ class _InteractiveBarChart extends StatelessWidget {
               border: Border.all(color: SakuColors.border),
               boxShadow: [
                 BoxShadow(
-                  color: SakuColors.ink.withOpacity(0.05),
+                  color: SakuColors.ink.withValues(alpha: 0.05),
                   blurRadius: 14,
                   offset: const Offset(0, 6),
                 ),

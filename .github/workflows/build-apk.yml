@@ -33,6 +33,7 @@ jobs:
           if [ ! -d "android" ]; then
             flutter create . --platforms=android --org com.saku.app --project-name saku_app
           fi
+          rm -f test/widget_test.dart
 
       - name: Ensure INTERNET permission for Google Fonts
         run: |

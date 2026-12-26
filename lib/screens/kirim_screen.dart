@@ -365,7 +365,7 @@ class _KirimScreenState extends State<KirimScreen> {
                                         style: TextStyle(
                                           fontSize: 11,
                                           color: SakuColors.muted
-                                              .withOpacity(0.9),
+                                              .withValues(alpha: 0.9),
                                         ),
                                       ),
                                     ],
@@ -497,7 +497,7 @@ class _GlassCircleBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white.withOpacity(0.18),
+      color: Colors.white.withValues(alpha: 0.18),
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
