@@ -68,7 +68,7 @@ class SakuColors {
 class SakuTheme {
   static ThemeData light() {
     final base = ThemeData.light(useMaterial3: true);
-    final textTheme = GoogleFonts.plusJakartaSansTextTheme(base.textTheme).apply(
+    final textTheme = GoogleFonts.quicksandTextTheme(base.textTheme).apply(
       bodyColor: SakuColors.ink,
       displayColor: SakuColors.ink,
     );
@@ -91,7 +91,7 @@ class SakuTheme {
     FontWeight fontWeight = FontWeight.w500,
     double letterSpacing = 0.6,
   }) {
-    return GoogleFonts.plusJakartaSans(
+    return GoogleFonts.quicksand(
       color: color,
       fontSize: fontSize,
       fontWeight: fontWeight,
@@ -105,7 +105,7 @@ class SakuTheme {
     Color color = SakuColors.ink,
     double letterSpacing = -1.2,
   }) {
-    return GoogleFonts.plusJakartaSans(
+    return GoogleFonts.quicksand(
       color: color,
       fontSize: fontSize,
       fontWeight: fontWeight,

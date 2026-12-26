@@ -26,7 +26,47 @@ class RecipientItem {
   });
 }
 
-enum TxKind { transferOut, shopping, subscription, incoming }
+enum TxKind { transferOut, shopping, subscription, incoming, cryptoBuy }
+
+class CryptoAsset {
+  final String symbol;
+  final String name;
+  final String holdingLabel;
+  final double idrValue;
+  final String change24h;
+  final bool isPositive;
+  final List<double> bars;
+  final Set<int> activeIndices;
+
+  const CryptoAsset({
+    required this.symbol,
+    required this.name,
+    required this.holdingLabel,
+    required this.idrValue,
+    required this.change24h,
+    required this.isPositive,
+    required this.bars,
+    required this.activeIndices,
+  });
+}
+
+class DepositMethod {
+  final String id;
+  final String name;
+  final String shortCode;
+  final String vaNumber;
+  final String note;
+  final bool isQris;
+
+  const DepositMethod({
+    required this.id,
+    required this.name,
+    required this.shortCode,
+    required this.vaNumber,
+    required this.note,
+    this.isQris = false,
+  });
+}
 
 class TransactionItem {
   final String title;
@@ -71,6 +111,102 @@ class AnalyticsPeriodData {
     required this.multiplier,
   });
 }
+
+const kCryptoAssets = <CryptoAsset>[
+  CryptoAsset(
+    symbol: 'BTC',
+    name: 'Bitcoin',
+    holdingLabel: '0,042 BTC',
+    idrValue: 64250000,
+    change24h: '+4,8%',
+    isPositive: true,
+    bars: [0.30, 0.48, 0.42, 0.64, 0.52, 0.78, 0.68, 0.92, 0.74, 0.86],
+    activeIndices: {5, 7, 9},
+  ),
+  CryptoAsset(
+    symbol: 'ETH',
+    name: 'Ethereum',
+    holdingLabel: '0,85 ETH',
+    idrValue: 38400000,
+    change24h: '+2,3%',
+    isPositive: true,
+    bars: [0.40, 0.36, 0.54, 0.48, 0.72, 0.60, 0.80, 0.66, 0.58, 0.70],
+    activeIndices: {4, 6},
+  ),
+  CryptoAsset(
+    symbol: 'SOL',
+    name: 'Solana',
+    holdingLabel: '6,20 SOL',
+    idrValue: 16800000,
+    change24h: '+7,4%',
+    isPositive: true,
+    bars: [0.24, 0.38, 0.50, 0.42, 0.66, 0.58, 0.84, 0.72, 0.90, 0.95],
+    activeIndices: {6, 8, 9},
+  ),
+  CryptoAsset(
+    symbol: 'USDT',
+    name: 'Tether USD',
+    holdingLabel: '560 USDT',
+    idrValue: 9000000,
+    change24h: '+0,1%',
+    isPositive: true,
+    bars: [0.58, 0.60, 0.59, 0.62, 0.61, 0.60, 0.63, 0.62, 0.61, 0.62],
+    activeIndices: {6, 9},
+  ),
+];
+
+const kDepositMethods = <DepositMethod>[
+  DepositMethod(
+    id: 'qris',
+    name: 'QRIS Instan',
+    shortCode: 'QRIS',
+    vaNumber: 'ID10260008841902',
+    note: 'Scan dari semua e-wallet & mobile banking.',
+    isQris: true,
+  ),
+  DepositMethod(
+    id: 'bca',
+    name: 'Bank BCA',
+    shortCode: 'BCA',
+    vaNumber: '3901 0812 9001 4455',
+    note: 'm-BCA → m-Transfer → BCA Virtual Account.',
+  ),
+  DepositMethod(
+    id: 'bri',
+    name: 'Bank BRI',
+    shortCode: 'BRI',
+    vaNumber: '8881 0812 9001 4455',
+    note: 'BRImo → Pembayaran → BRIVA.',
+  ),
+  DepositMethod(
+    id: 'mandiri',
+    name: 'Bank Mandiri',
+    shortCode: 'MDR',
+    vaNumber: '8950 8081 2900 1445',
+    note: 'Livin\' → Bayar → Multipayment Saku.',
+  ),
+  DepositMethod(
+    id: 'jago',
+    name: 'Bank Jago',
+    shortCode: 'JAGO',
+    vaNumber: '5091 2008 1290 0144',
+    note: 'Transfer bebas biaya antar kantong Saku.',
+  ),
+  DepositMethod(
+    id: 'bni',
+    name: 'Bank BNI',
+    shortCode: 'BNI',
+    vaNumber: '8277 0812 9001 4455',
+    note: 'BNI Mobile → Transfer → Virtual Account Billing.',
+  ),
+  DepositMethod(
+    id: 'seabank',
+    name: 'SeaBank',
+    shortCode: 'SEA',
+    vaNumber: '7821 0812 9001 4455',
+    note: 'Instan 24/7 tanpa biaya admin.',
+  ),
+];
 
 const kPockets = <PocketItem>[
   PocketItem(

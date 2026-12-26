@@ -252,6 +252,7 @@ class _TxTile extends StatelessWidget {
       TxKind.shopping => Icons.shopping_bag_outlined,
       TxKind.subscription => Icons.graphic_eq_rounded,
       TxKind.incoming => Icons.south_west_rounded,
+      TxKind.cryptoBuy => Icons.currency_bitcoin_rounded,
     };
 
     return Container(

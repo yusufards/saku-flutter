@@ -20,7 +20,6 @@ class PengaturanScreen extends StatefulWidget {
 class _PengaturanScreenState extends State<PengaturanScreen> {
   bool _biometricEnabled = true;
   bool _notifEnabled = true;
-  bool _hideBalance = false;
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +91,7 @@ class _PengaturanScreenState extends State<PengaturanScreen> {
                           children: [
                             Text(
                               widget.store.account == 'PRIBADI'
-                                  ? 'Arif Rahman'
+                                  ? widget.store.userName
                                   : 'Studio Saku',
                               style: const TextStyle(
                                 fontSize: 16,
@@ -137,8 +136,13 @@ class _PengaturanScreenState extends State<PengaturanScreen> {
                     _SwitchRow(
                       icon: Icons.visibility_off_outlined,
                       title: 'Sembunyikan Saldo',
-                      value: _hideBalance,
-                      onChanged: (v) => setState(() => _hideBalance = v),
+                      value: widget.store.hideBalance,
+                      onChanged: (v) {
+                        widget.store.setHideBalance(v);
+                        widget.onToast(
+                          v ? 'Saldo disembunyikan' : 'Saldo ditampilkan',
+                        );
+                      },
                     ),
                     const Divider(color: SakuColors.border, height: 1),
                     _ActionRow(
@@ -180,8 +184,9 @@ class _PengaturanScreenState extends State<PengaturanScreen> {
                   icon: Icons.logout_rounded,
                   isPrimary: false,
                   height: 48,
-                  onPressed: () =>
-                      widget.onToast('Mode demo — tidak perlu keluar'),
+                  onPressed: () {
+                    widget.store.logout();
+                  },
                 ),
                 const SizedBox(height: 14),
                 Center(

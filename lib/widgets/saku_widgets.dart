@@ -199,105 +199,85 @@ class SakuBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      (icon: Icons.home_outlined, activeIcon: Icons.home_rounded, label: 'BERANDA'),
-      (icon: Icons.bar_chart_rounded, activeIcon: Icons.bar_chart_rounded, label: 'ANALITIK'),
-      (icon: Icons.swap_horiz_rounded, activeIcon: Icons.swap_horiz_rounded, label: 'TRANSAKSI'),
-      (icon: Icons.settings_outlined, activeIcon: Icons.settings_rounded, label: 'ATUR'),
+      (icon: Icons.home_outlined, activeIcon: Icons.home_rounded),
+      (icon: Icons.bar_chart_rounded, activeIcon: Icons.bar_chart_rounded),
+      (icon: Icons.swap_horiz_rounded, activeIcon: Icons.swap_horiz_rounded),
+      (icon: Icons.settings_outlined, activeIcon: Icons.settings_rounded),
     ];
 
-    return Container(
-      padding: EdgeInsets.fromLTRB(
-        22,
-        12,
-        22,
-        MediaQuery.of(context).padding.bottom + 14,
-      ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          stops: const [0.0, 0.28, 1.0],
-          colors: [
-            Colors.white.withValues(alpha: 0.0),
-            Colors.white.withValues(alpha: 0.96),
-            Colors.white,
+    final botPad = MediaQuery.of(context).padding.bottom;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(32, 0, 32, botPad + 16),
+      child: Container(
+        height: 64,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.96),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: SakuColors.border, width: 1),
+          boxShadow: [
+            BoxShadow(
+              color: SakuColors.headerDeep.withValues(alpha: 0.10),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+            ),
+            BoxShadow(
+              color: SakuColors.ink.withValues(alpha: 0.04),
+              blurRadius: 6,
+              offset: const Offset(0, 2),
+            ),
           ],
         ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          for (int i = 0; i < items.length; i++)
-            _NavPillItem(
-              icon: activeIndex == i ? items[i].activeIcon : items[i].icon,
-              label: items[i].label,
-              isActive: activeIndex == i,
-              onTap: () => onTap(i),
-            ),
-        ],
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            for (int i = 0; i < items.length; i++)
+              _NavIconButton(
+                icon: activeIndex == i ? items[i].activeIcon : items[i].icon,
+                isActive: activeIndex == i,
+                onTap: () => onTap(i),
+              ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _NavPillItem extends StatelessWidget {
+class _NavIconButton extends StatelessWidget {
   final IconData icon;
-  final String label;
   final bool isActive;
   final VoidCallback onTap;
 
-  const _NavPillItem({
+  const _NavIconButton({
     required this.icon,
-    required this.label,
     required this.isActive,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOutCubic,
-      height: 44,
-      decoration: BoxDecoration(
-        color: isActive ? SakuColors.card : Colors.transparent,
-        borderRadius: BorderRadius.circular(999),
-      ),
+    return Material(
+      color: Colors.transparent,
+      shape: const CircleBorder(),
       child: InkWell(
-        borderRadius: BorderRadius.circular(999),
+        customBorder: const CircleBorder(),
         onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: isActive ? 16 : 12),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icon,
-                size: 20,
-                color: isActive ? SakuColors.ink : SakuColors.muted,
-              ),
-              if (isActive) ...[
-                const SizedBox(width: 8),
-                Text(
-                  label,
-                  style: SakuTheme.labelUpper(
-                    color: SakuColors.ink,
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Container(
-                  width: 5,
-                  height: 5,
-                  decoration: const BoxDecoration(
-                    color: SakuColors.ink,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ],
-            ],
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          width: 48,
+          height: 48,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: isActive ? SakuColors.ink : Colors.transparent,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            icon,
+            size: 22,
+            color: isActive ? Colors.white : SakuColors.muted,
           ),
         ),
       ),

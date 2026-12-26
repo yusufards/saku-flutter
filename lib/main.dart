@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'screens/analitik_screen.dart';
 import 'screens/beranda_screen.dart';
 import 'screens/kirim_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/pengaturan_screen.dart';
 import 'screens/transaksi_screen.dart';
 import 'state/saku_store.dart';
@@ -38,11 +39,18 @@ class _SakuAppState extends State<SakuApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Saku',
-      debugShowCheckedModeBanner: false,
-      theme: SakuTheme.light(),
-      home: MainShell(store: _store),
+    return AnimatedBuilder(
+      animation: _store,
+      builder: (context, _) {
+        return MaterialApp(
+          title: 'Saku',
+          debugShowCheckedModeBanner: false,
+          theme: SakuTheme.light(),
+          home: _store.isLoggedIn
+              ? MainShell(store: _store)
+              : LoginScreen(store: _store),
+        );
+      },
     );
   }
 }
